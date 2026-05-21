@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lisa's Packing Guide — pack lighter, smarter & better</title>
+<meta name="description" content="A friendly packing app that helps you pack lighter, smarter and better. Built on Lisa's 7-step system from Ready Jet Roam." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Design tokens ---------- */
+  :root {
+    --bg: #faf6ef;
+    --bg-2: #f3ece0;
+    --card: #ffffff;
+    --ink: #2b2520;
+    --ink-2: #5a4f44;
+    --muted: #8a7e6f;
+    --line: #ebe1cf;
+    --line-2: #d9ccb2;
+    --accent: #c97b5a;          /* terracotta */
+    --accent-ink: #8e4a2c;
+    --accent-soft: #f4dccd;
+    --sage: #7c8a6a;            /* olive sage */
+    --sage-soft: #e2e6d7;
+    --sand: #efe3cb;
+    --ok: #4f7d52;
+    --warn: #b4661f;
+    --danger: #a33a2a;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 1px 2px rgba(60,40,20,.04), 0 8px 24px rgba(60,40,20,.06);
+    --shadow-lg: 0 10px 40px rgba(60,40,20,.12);
+    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; }
+  h3 { font-size: 1.2rem; line-height: 1.25; }
+  h4 { font-size: 1rem; font-family: var(--sans); font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: var(--muted); }
+  p { margin: 0 0 .75rem; color: var(--ink-2); }
+  a { color: var(--accent-ink); }
+  button { font-family: inherit; }
+  ::selection { background: var(--accent-soft); }
+
+  /* ---------- App shell ---------- */
+  .app { max-width: 1180px; margin: 0 auto; padding: 1.25rem 1.25rem 4rem; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .5rem 0 1.5rem;
+  }
+  .brand { display: flex; align-items: center; gap: .75rem; cursor: pointer; user-select: none; }
+  .brand-mark {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent) 0%, #d99577 100%);
+    display: grid; place-items: center; color: white; font-family: var(--serif); font-weight: 700; font-size: 1.3rem;
+    box-shadow: var(--shadow);
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand-text .name { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; }
+  .brand-text .tag { font-size: .78rem; color: var(--muted); }
+  .topbar-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    appearance: none; border: 1px solid var(--line-2); background: var(--card); color: var(--ink);
+    border-radius: 999px; padding: .55rem 1rem; font-size: .9rem; font-weight: 500; cursor: pointer;
+    transition: all .15s ease; display: inline-flex; align-items: center; gap: .4rem; text-decoration: none;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    background: var(--accent); border-color: var(--accent); color: white;
+    box-shadow: 0 4px 14px rgba(201,123,90,.35);
+  }
+  .btn-primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); color: white; }
+  .btn-ghost { background: transparent; border-color: transparent; }
+  .btn-ghost:hover { background: var(--bg-2); border-color: var(--bg-2); color: var(--ink); }
+  .btn-danger { color: var(--danger); border-color: var(--line-2); }
+  .btn-danger:hover { background: #fbeeea; border-color: var(--danger); color: var(--danger); }
+  .btn-sm { padding: .35rem .7rem; font-size: .82rem; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+  /* ---------- Cards ---------- */
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.5rem; box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 1rem; }
+  .card h3 { margin-bottom: .5rem; }
+  .card h3 .num { font-family: var(--serif); color: var(--accent); margin-right: .35rem; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background:
+      radial-gradient(1200px 400px at 80% -10%, var(--accent-soft) 0%, transparent 60%),
+      radial-gradient(900px 400px at -10% 110%, var(--sage-soft) 0%, transparent 55%),
+      var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero h1 span { color: var(--accent-ink); font-style: italic; }
+  .hero p.lead { font-size: 1.1rem; max-width: 620px; color: var(--ink-2); margin-top: .75rem; }
+  .hero .hero-cta { margin-top: 1.25rem; display: flex; gap: .5rem; flex-wrap: wrap; }
+
+  /* ---------- Trip list ---------- */
+  .trip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .trip-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.25rem; cursor: pointer; transition: all .15s; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: .5rem; min-height: 160px; position: relative;
+  }
+  .trip-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .trip-card .destination { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; }
+  .trip-card .meta { font-size: .85rem; color: var(--muted); }
+  .trip-card .chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .25rem; }
+  .trip-card .progress { margin-top: auto; }
+  .trip-card .menu-btn {
+    position: absolute; top: .75rem; right: .75rem; opacity: .5; padding: .25rem .5rem;
+    background: transparent; border: none; cursor: pointer; border-radius: 8px; font-size: 1.2rem;
+  }
+  .trip-card .menu-btn:hover { opacity: 1; background: var(--bg-2); }
+  .trip-card.new {
+    border: 2px dashed var(--line-2); background: transparent; box-shadow: none;
+    display: grid; place-items: center; text-align: center; color: var(--muted); min-height: 160px;
+  }
+  .trip-card.new:hover { border-color: var(--accent); color: var(--accent-ink); transform: none; }
+  .trip-card.new .plus { font-size: 2rem; line-height: 1; font-family: var(--serif); }
+
+  /* ---------- Chips ---------- */
+  .chip {
+    display: inline-flex; align-items: center; gap: .3rem;
+    background: var(--bg-2); color: var(--ink-2); border: 1px solid transparent;
+    padding: .2rem .65rem; border-radius: 999px; font-size: .78rem; font-weight: 500;
+  }
+  .chip.accent { background: var(--accent-soft); color: var(--accent-ink); }
+  .chip.sage   { background: var(--sage-soft); color: #4f5e3d; }
+  .chip.warn   { background: #fbe9d4; color: var(--warn); }
+  .chip.danger { background: #fbe2dd; color: var(--danger); }
+
+  /* ---------- Progress bar ---------- */
+  .progress-bar { width: 100%; height: 8px; background: var(--bg-2); border-radius: 999px; overflow: hidden; }
+  .progress-bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), #d99577); transition: width .3s ease; }
+  .progress-meta { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); margin-top: .3rem; }
+
+  /* ---------- Wizard ---------- */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(43, 37, 32, .55);
+    display: grid; place-items: center; z-index: 100; padding: 1rem;
+    animation: fadeIn .15s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+  .modal {
+    background: var(--card); border-radius: 20px; max-width: 680px; width: 100%;
+    max-height: 92vh; overflow: auto; box-shadow: var(--shadow-lg);
+    border: 1px solid var(--line); animation: rise .2s ease;
+  }
+  @keyframes rise { from { transform: translateY(10px); opacity: 0 } to { transform: none; opacity: 1 } }
+  .modal-head { padding: 1.5rem 1.75rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .modal-head h2 { font-size: 1.4rem; }
+  .modal-body { padding: 0 1.75rem 1.5rem; }
+  .modal-foot {
+    padding: 1rem 1.75rem; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center; gap: .75rem;
+    position: sticky; bottom: 0; background: var(--card);
+  }
+  .stepper { display: flex; gap: .35rem; }
+  .stepper i {
+    display: block; width: 32px; height: 4px; border-radius: 4px; background: var(--line);
+  }
+  .stepper i.active { background: var(--accent); }
+
+  /* ---------- Forms ---------- */
+  label { display: block; font-size: .82rem; font-weight: 600; color: var(--ink); margin-bottom: .35rem; }
+  .field { margin-bottom: 1rem; }
+  .field .hint { font-size: .8rem; color: var(--muted); margin-top: .3rem; }
+  input[type="text"], input[type="number"], input[type="date"], textarea, select {
+    width: 100%; padding: .65rem .85rem; font: inherit; color: var(--ink);
+    background: var(--card); border: 1px solid var(--line-2); border-radius: var(--radius-sm);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .row { display: grid; gap: 1rem; }
+  .row.cols-2 { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 540px) { .row.cols-2 { grid-template-columns: 1fr; } }
+
+  /* Chip selector */
+  .chip-select { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chip-select label {
+    cursor: pointer; padding: .5rem .9rem; border-radius: 999px;
+    background: var(--bg-2); border: 1px solid transparent; font-size: .88rem;
+    font-weight: 500; color: var(--ink-2); margin: 0; user-select: none;
+    transition: all .12s;
+  }
+  .chip-select label:hover { border-color: var(--line-2); }
+  .chip-select input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip-select input:checked + span,
+  .chip-select label.checked { color: var(--accent-ink); }
+  .chip-select label.checked { background: var(--accent-soft); border-color: var(--accent); }
+
+  /* ---------- Tabs ---------- */
+  .tabs {
+    display: flex; gap: .25rem; border-bottom: 1px solid var(--line);
+    overflow-x: auto; padding-bottom: 0; scrollbar-width: thin;
+  }
+  .tabs button {
+    appearance: none; background: transparent; border: none; padding: .8rem 1rem;
+    font: inherit; color: var(--muted); cursor: pointer; white-space: nowrap;
+    border-bottom: 2px solid transparent; font-weight: 500; font-size: .92rem;
+    display: inline-flex; align-items: center; gap: .4rem;
+  }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button.active { color: var(--accent-ink); border-bottom-color: var(--accent); }
+  .tabs .tab-badge {
+    background: var(--bg-2); color: var(--muted); font-size: .72rem; font-weight: 600;
+    padding: .1rem .45rem; border-radius: 999px;
+  }
+  .tabs button.active .tab-badge { background: var(--accent-soft); color: var(--accent-ink); }
+  .tab-panel { padding: 1.5rem 0; }
+
+  /* ---------- Item list ---------- */
+  .item-list { display: flex; flex-direction: column; gap: .35rem; }
+  .item {
+    display: flex; align-items: center; gap: .75rem;
+    padding: .65rem .75rem; border-radius: var(--radius-sm);
+    background: var(--card); border: 1px solid var(--line);
+    transition: background .15s, border-color .15s;
+  }
+  .item:hover { border-color: var(--line-2); }
+  .item.packed { background: var(--sage-soft); border-color: #cdd6bd; }
+  .item.packed .item-name { text-decoration: line-through; color: var(--muted); }
+  .item-check {
+    appearance: none; width: 22px; height: 22px; border-radius: 7px;
+    border: 1.5px solid var(--line-2); background: var(--card); cursor: pointer;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .item-check:checked { background: var(--sage); border-color: var(--sage); }
+  .item-check:checked::after { content: '✓'; color: white; font-weight: 700; font-size: .85rem; }
+  .item-name { flex: 1; font-size: .95rem; }
+  .item-meta { font-size: .78rem; color: var(--muted); display: flex; gap: .3rem; align-items: center; flex-wrap: wrap; }
+  .item-qty {
+    width: 56px; padding: .25rem .4rem; text-align: center; font-size: .82rem;
+    border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
+  }
+  .item-remove {
+    background: transparent; border: none; color: var(--muted); cursor: pointer;
+    padding: .2rem .4rem; border-radius: 6px; font-size: 1.1rem; line-height: 1;
+  }
+  .item-remove:hover { background: #fbeeea; color: var(--danger); }
+  .item-note {
+    font-size: .78rem; color: var(--muted); margin-left: 2.4rem; margin-top: -.1rem; padding-bottom: .3rem;
+  }
+
+  .add-item {
+    display: flex; gap: .5rem; margin-top: .75rem; align-items: stretch;
+  }
+  .add-item input { flex: 1; }
+
+  /* ---------- Tip box ---------- */
+  .tip {
+    background: linear-gradient(135deg, var(--sage-soft), #f0eedf);
+    border: 1px solid #cdd6bd;
+    border-radius: var(--radius);
+    padding: 1rem 1.15rem; margin: 1rem 0;
+    display: flex; gap: .75rem; align-items: flex-start;
+  }
+  .tip .tip-mark {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--sage); color: white;
+    display: grid; place-items: center; font-weight: 700; flex-shrink: 0; font-size: .85rem;
+    font-family: var(--serif);
+  }
+  .tip h4 { color: var(--sage); font-size: .8rem; margin-bottom: .15rem; }
+  .tip p { margin: 0; color: #4a5a3a; font-size: .9rem; }
+  .tip.warn { background: linear-gradient(135deg, #fbe9d4, #faf3e6); border-color: #e8c896; }
+  .tip.warn .tip-mark { background: var(--warn); }
+  .tip.warn h4 { color: var(--warn); }
+  .tip.warn p { color: #7a4710; }
+  .tip.danger { background: linear-gradient(135deg, #fbe2dd, #faedea); border-color: #e8b8b0; }
+  .tip.danger .tip-mark { background: var(--danger); }
+  .tip.danger h4 { color: var(--danger); }
+  .tip.danger p { color: #7a2a20; }
+
+  /* ---------- Quote (Lisa's voice) ---------- */
+  .quote {
+    border-left: 3px solid var(--accent);
+    padding: .25rem 0 .25rem 1rem; margin: 1rem 0;
+    font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--ink-2);
+  }
+  .quote cite { display: block; font-size: .78rem; color: var(--muted); font-style: normal; margin-top: .3rem; font-family: var(--sans); }
+
+  /* ---------- Dashboard ---------- */
+  .dash-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1rem; }
+  @media (max-width: 800px) { .dash-grid { grid-template-columns: 1fr; } }
+  .stat {
+    display: flex; flex-direction: column; gap: .15rem;
+    padding: 1rem 1.15rem; background: var(--bg-2); border-radius: var(--radius-sm); flex: 1;
+  }
+  .stat .num { font-family: var(--serif); font-size: 1.7rem; font-weight: 600; color: var(--accent-ink); line-height: 1; }
+  .stat .label { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
+  .stat-row { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .stat-row .stat { min-width: 110px; }
+
+  /* Countdown */
+  .countdown {
+    background: linear-gradient(135deg, var(--accent) 0%, #d99577 100%);
+    color: white; padding: 1.5rem; border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  }
+  .countdown .big { font-family: var(--serif); font-size: 2.5rem; font-weight: 700; line-height: 1; }
+  .countdown .label { font-size: .85rem; opacity: .9; }
+
+  /* Timeline */
+  .timeline { display: flex; flex-direction: column; gap: .5rem; }
+  .timeline-row {
+    display: grid; grid-template-columns: 60px 1fr; gap: .75rem; align-items: flex-start;
+    padding: .65rem .75rem; border-radius: var(--radius-sm); border: 1px solid var(--line);
+  }
+  .timeline-row.done { background: var(--sage-soft); border-color: #cdd6bd; }
+  .timeline-row.active { background: var(--accent-soft); border-color: #e8b29a; }
+  .timeline-when { font-family: var(--serif); font-weight: 600; color: var(--accent-ink); font-size: .95rem; }
+  .timeline-row.done .timeline-when { color: var(--sage); }
+  .timeline-task { font-size: .9rem; }
+  .timeline-task ul { padding-left: 1.1rem; margin: .25rem 0 0; color: var(--ink-2); }
+
+  /* ---------- Liquids tracker ---------- */
+  .liquid-bar { margin: 1rem 0; }
+  .liquid-bar .progress-bar { height: 14px; }
+  .liquid-bar.over .progress-bar > span { background: linear-gradient(90deg, var(--danger), #d05a48); }
+
+  /* ---------- Cubes ---------- */
+  .cube {
+    border: 1px solid var(--line); border-radius: var(--radius-sm);
+    padding: 1rem; margin-bottom: .75rem; background: var(--bg);
+  }
+  .cube-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
+  .cube-color {
+    width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
+  }
+  .cube-name { flex: 1; font-weight: 600; font-size: .95rem; background: transparent; border: none; padding: .25rem; }
+  .cube-name:focus { outline: 1px dashed var(--line-2); border-radius: 4px; }
+  .cube-fill { font-size: .78rem; color: var(--muted); }
+  .cube-fill.over { color: var(--warn); font-weight: 600; }
+
+  /* ---------- Palette picker ---------- */
+  .palette { display: flex; flex-wrap: wrap; gap: .6rem; margin: .5rem 0 1rem; }
+  .swatch {
+    width: 38px; height: 38px; border-radius: 50%; cursor: pointer; position: relative;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); transition: transform .12s;
+  }
+  .swatch:hover { transform: scale(1.08); }
+  .swatch.checked::after {
+    content: '✓'; position: absolute; inset: 0; display: grid; place-items: center;
+    color: white; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,.4);
+  }
+
+  /* ---------- Misc ---------- */
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+    margin-bottom: .5rem; flex-wrap: wrap;
+  }
+  .lead { color: var(--ink-2); font-size: .96rem; }
+  .divider { height: 1px; background: var(--line); margin: 1.25rem 0; border: 0; }
+  .muted { color: var(--muted); font-size: .85rem; }
+  .pill { display: inline-block; padding: .15rem .55rem; border-radius: 999px; font-size: .72rem; font-weight: 600; background: var(--bg-2); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .pill.new { background: #fbe2dd; color: var(--danger); }
+  .pill.liquid { background: #d6e4f3; color: #2c5680; }
+  .pill.solid { background: var(--sage-soft); color: #4a5a3a; }
+
+  /* ---------- Print ---------- */
+  @media print {
+    body { background: white; }
+    .topbar, .tabs, .add-item, .item-remove, .item-qty, .modal-backdrop, .btn,
+    .countdown, .menu-btn, .hero-cta, .item-check { display: none !important; }
+    .app { max-width: 100%; padding: 1rem; }
+    .card { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid; }
+    .item { padding: .25rem 0; border: none; }
+    .item-name::before { content: '☐ '; }
+    .item.packed .item-name::before { content: '☑ '; }
+  }
+
+  /* ---------- Small helpers ---------- */
+  .hide { display: none !important; }
+  .center { text-align: center; }
+  .stack > * + * { margin-top: 1rem; }
+  .inline { display: inline-flex; align-items: center; gap: .35rem; }
+  .toast {
+    position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+    background: var(--ink); color: white; padding: .75rem 1.25rem; border-radius: 999px;
+    box-shadow: var(--shadow-lg); z-index: 200; font-size: .88rem;
+    animation: rise .2s ease;
+  }
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand" id="brandHome">
+      <div class="brand-mark">L</div>
+      <div class="brand-text">
+        <span class="name">Lisa's Packing Guide</span>
+        <span class="tag">Pack lighter, smarter &amp; better</span>
+      </div>
+    </div>
+    <div class="topbar-actions" id="topbarActions"></div>
+  </header>
+
+  <main id="main"></main>
+</div>
+
+<div id="modalHost"></div>
+<div id="toastHost"></div>
+
+<script>
+/* =====================================================================
+   Lisa's Packing Guide — single-file vanilla JS app
+   Data lives in localStorage. No backend, no build step.
+   ===================================================================== */
+
+/* ---------- Storage ---------- */
+const STORAGE_KEY = 'lisa-packing-guide-v1';
+
+const Store = {
+  state: { trips: {}, activeTripId: null, screen: 'home', tab: 'overview' },
+  load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        this.state = { ...this.state, ...parsed };
+      }
+    } catch (e) { console.warn('storage load failed', e); }
+  },
+  save() {
+    try {
+      const { trips, activeTripId } = this.state;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ trips, activeTripId }));
+    } catch (e) { console.warn('storage save failed', e); }
+  },
+  trip() { return this.state.trips[this.state.activeTripId]; },
+};
+
+/* ---------- Utils ---------- */
+const uid = () => Math.random().toString(36).slice(2, 10);
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const h = (tag, attrs = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'html') el.innerHTML = v;
+    else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (k === 'checked' || k === 'disabled' || k === 'selected') el[k] = !!v;
+    else el.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) {
+    if (kid == null || kid === false) continue;
+    el.appendChild(typeof kid === 'string' || typeof kid === 'number' ? document.createTextNode(kid) : kid);
+  }
+  return el;
+};
+const daysBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / 86400000);
+const todayISO = () => new Date().toISOString().slice(0, 10);
+const fmtDate = (iso) => {
+  if (!iso) return '';
+  const d = new Date(iso + 'T00:00:00');
+  return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+};
+const toast = (msg) => {
+  const host = $('#toastHost');
+  host.innerHTML = '';
+  const t = h('div', { class: 'toast' }, msg);
+  host.appendChild(t);
+  setTimeout(() => t.remove(), 2200);
+};
+
+/* ---------- Lisa's voice — quotes & tips ---------- */
+const LISA_QUOTES = [
+  { text: "If you wouldn't use it during a typical week at home, it probably doesn't belong in your suitcase.", source: "Lisa, Ready Jet Roam" },
+  { text: "Make sure every item is something you've worn before and actually like.", source: "Lisa, Ready Jet Roam" },
+  { text: "Never bring brand-new shoes. Break them in before you go.", source: "Lisa, Ready Jet Roam" },
+  { text: "Don't overstuff your cubes. You still want to see what's in them at a glance.", source: "Lisa, Ready Jet Roam" },
+  { text: "Travel is not the time to test out new clothes that 'might work.'", source: "Lisa, Ready Jet Roam" },
+  { text: "It's not about minimalism for the sake of it. It's about packing for your actual needs, not your fantasy self.", source: "Lisa, Ready Jet Roam" },
+  { text: "If your clothes are wrinkled messes when you pull them out, it's a sign you're packing too much.", source: "Lisa, Ready Jet Roam" },
+];
+
+/* ---------- Item catalog (seed data) ---------- */
+// tags decide whether an item is auto-suggested. 'always' = include for every trip.
+// climate tags: cold, mild, hot
+// type tags: city, beach, hiking, business, formal, road-trip, winter-sports
+// activity tags: gym, swim, dinner, religious, sightseeing
+const CAT = {
+  BAG: 'bag',
+  CLOTHING: 'clothing',
+  SHOES: 'shoes',
+  TOILETRIES: 'toiletries',
+  TECH: 'tech',
+  CARE: 'care',
+  PERSONAL: 'personal',
+  PREP: 'prep',
+};
+
+const SEED = [
+  // BAG
+  { name: 'Carry-on suitcase (22×14×9")', cat: CAT.BAG, tags: ['always'], note: "Lisa & Matt go carry-on only — ever." },
+  { name: 'Personal item / day backpack', cat: CAT.BAG, tags: ['always'] },
+  { name: 'Packing cubes set', cat: CAT.BAG, tags: ['always'], note: "Group by type or activity. Don't overstuff." },
+  { name: 'Compression bag (bulky items)', cat: CAT.BAG, tags: ['cold','winter-sports'] },
+  { name: 'Laundry / dirty-clothes bag', cat: CAT.BAG, tags: ['always'] },
+
+  // CLOTHING — basics
+  { name: 'T-shirts / short-sleeve tops', cat: CAT.CLOTHING, tags: ['always'], qty: 4 },
+  { name: 'Long-sleeve tops', cat: CAT.CLOTHING, tags: ['mild','cold'], qty: 2 },
+  { name: 'Lightweight sweater or cardigan', cat: CAT.CLOTHING, tags: ['mild','hot','cold'], note: "A layer adds flexibility for different climates." },
+  { name: 'Pants / trousers', cat: CAT.CLOTHING, tags: ['always'], qty: 2 },
+  { name: 'Jeans', cat: CAT.CLOTHING, tags: ['city','mild','cold'] },
+  { name: 'Shorts', cat: CAT.CLOTHING, tags: ['hot','beach'], qty: 2 },
+  { name: 'Skirt or dress (versatile)', cat: CAT.CLOTHING, tags: ['city','mild','hot','dinner'] },
+  { name: 'One go-to outfit for dinner / night out', cat: CAT.CLOTHING, tags: ['city','dinner','formal'] },
+  { name: 'Underwear', cat: CAT.CLOTHING, tags: ['always'], qty: 7 },
+  { name: 'Bras (everyday)', cat: CAT.CLOTHING, tags: ['always'], qty: 2 },
+  { name: 'Sports bra', cat: CAT.CLOTHING, tags: ['gym','hiking'], qty: 1 },
+  { name: 'Socks', cat: CAT.CLOTHING, tags: ['always'], qty: 5 },
+  { name: 'Wool socks', cat: CAT.CLOTHING, tags: ['cold','winter-sports','hiking'], qty: 2 },
+  { name: 'Pajamas / sleepwear', cat: CAT.CLOTHING, tags: ['always'] },
+  // CLOTHING — climate
+  { name: 'Warm jacket / puffer', cat: CAT.CLOTHING, tags: ['cold','winter-sports'] },
+  { name: 'Waterproof shell / rain jacket', cat: CAT.CLOTHING, tags: ['hiking','mild','cold'] },
+  { name: 'Thermal base layers', cat: CAT.CLOTHING, tags: ['cold','winter-sports'] },
+  { name: 'Hat, scarf, gloves', cat: CAT.CLOTHING, tags: ['cold','winter-sports'] },
+  { name: 'Sun hat', cat: CAT.CLOTHING, tags: ['hot','beach'] },
+  { name: 'Swimsuit', cat: CAT.CLOTHING, tags: ['swim','beach'], qty: 1 },
+  { name: 'Cover-up / sarong', cat: CAT.CLOTHING, tags: ['beach','religious'], note: "Doubles as a modesty cover for temples & churches." },
+  // CLOTHING — type-specific
+  { name: 'Workout top + leggings/shorts', cat: CAT.CLOTHING, tags: ['gym','hiking'] },
+  { name: 'Blazer or smart layer', cat: CAT.CLOTHING, tags: ['business','formal'] },
+  { name: 'Dress / suit for formal occasion', cat: CAT.CLOTHING, tags: ['formal'] },
+  { name: 'Long-sleeve top / scarf (modesty)', cat: CAT.CLOTHING, tags: ['religious'], note: "Cover shoulders for religious sites." },
+  { name: 'Tights / leggings under skirt (modesty)', cat: CAT.CLOTHING, tags: ['religious','cold'] },
+
+  // SHOES (Lisa: three pairs max)
+  { name: 'Comfortable walking shoes (broken in)', cat: CAT.SHOES, tags: ['always'], note: "Lisa: Never bring brand-new shoes." },
+  { name: 'Dress-up shoes (dinner / nicer settings)', cat: CAT.SHOES, tags: ['city','dinner','formal','business'] },
+  { name: 'Flip-flops / sandals', cat: CAT.SHOES, tags: ['hot','beach','swim'] },
+  { name: 'Sneakers / gym shoes', cat: CAT.SHOES, tags: ['gym'] },
+  { name: 'Hiking boots / trail shoes', cat: CAT.SHOES, tags: ['hiking'] },
+  { name: 'Snow / winter boots', cat: CAT.SHOES, tags: ['cold','winter-sports'] },
+
+  // TOILETRIES (solid > liquid wherever possible)
+  { name: 'Shampoo bar', cat: CAT.TOILETRIES, tags: ['always'], solid: true, note: "Solid > liquid. Doesn't count toward TSA liquids." },
+  { name: 'Conditioner bar', cat: CAT.TOILETRIES, tags: ['always'], solid: true },
+  { name: 'Bar soap or solid body wash', cat: CAT.TOILETRIES, tags: ['always'], solid: true },
+  { name: 'Toothbrush + cover', cat: CAT.TOILETRIES, tags: ['always'] },
+  { name: 'Toothpaste tabs or travel tube', cat: CAT.TOILETRIES, tags: ['always'], solid: true },
+  { name: 'Floss', cat: CAT.TOILETRIES, tags: ['always'] },
+  { name: 'Deodorant (solid)', cat: CAT.TOILETRIES, tags: ['always'], solid: true },
+  { name: 'Razor', cat: CAT.TOILETRIES, tags: ['always'] },
+  { name: 'Hair brush / comb', cat: CAT.TOILETRIES, tags: ['always'] },
+  { name: 'Hair ties + bobby pins', cat: CAT.TOILETRIES, tags: ['always'] },
+  { name: 'Dry shampoo (solid/powder)', cat: CAT.TOILETRIES, tags: ['always'], solid: true },
+  { name: 'Period / menstrual products', cat: CAT.TOILETRIES, tags: ['always'], note: "Pack more than you think you'll need — supply varies abroad." },
+  { name: 'Sunscreen (decanted ≤100ml)', cat: CAT.TOILETRIES, tags: ['always'], liquid: true, ml: 100 },
+  { name: 'Lip balm with SPF', cat: CAT.TOILETRIES, tags: ['always'], solid: true },
+  { name: 'Tinted SPF / BB cream (doubles as foundation)', cat: CAT.TOILETRIES, tags: ['always'], liquid: true, ml: 30, note: "Lisa: A multi-use product saves space." },
+  { name: 'Multi-use cheek + lip tint', cat: CAT.TOILETRIES, tags: ['always'], liquid: true, ml: 15 },
+  { name: 'Mascara', cat: CAT.TOILETRIES, tags: ['always'] },
+  { name: 'Concealer', cat: CAT.TOILETRIES, tags: ['always'] },
+  { name: 'Powder / setting powder (solid)', cat: CAT.TOILETRIES, tags: ['always'], solid: true },
+  { name: 'Eyeliner / brow pencil', cat: CAT.TOILETRIES, tags: ['always'], solid: true },
+  { name: 'Eyeshadow palette (compact)', cat: CAT.TOILETRIES, tags: ['dinner','formal'], solid: true },
+  { name: 'Face cleanser (solid or decanted)', cat: CAT.TOILETRIES, tags: ['always'], liquid: true, ml: 60 },
+  { name: 'Moisturizer (decanted)', cat: CAT.TOILETRIES, tags: ['always'], liquid: true, ml: 50 },
+  { name: 'Serum / retinol (decanted)', cat: CAT.TOILETRIES, tags: ['always'], liquid: true, ml: 30 },
+  { name: 'Eye cream (decanted)', cat: CAT.TOILETRIES, tags: ['always'], liquid: true, ml: 15 },
+  { name: 'Makeup remover wipes or balm', cat: CAT.TOILETRIES, tags: ['always'], solid: true },
+  { name: 'Nail clippers + file', cat: CAT.TOILETRIES, tags: ['always'] },
+  { name: 'Tweezers', cat: CAT.TOILETRIES, tags: ['always'] },
+  { name: 'Perfume (solid stick)', cat: CAT.TOILETRIES, tags: ['always'], solid: true, note: "Solid = no spills, no liquid-allowance hit." },
+  { name: 'Zippered toiletry bag (leak-proof)', cat: CAT.TOILETRIES, tags: ['always'], note: "Lisa: Contain the mess. Skip ziplock baggies." },
+
+  // CARE — health, hair, safety. Framed as personal care, not 'women only'.
+  { name: 'Prescription medications', cat: CAT.CARE, tags: ['always'], note: "Keep in original bottles + bring a script copy." },
+  { name: 'Birth control / hormones', cat: CAT.CARE, tags: ['always'], note: "Carry enough for the whole trip + buffer." },
+  { name: 'Pain reliever (ibuprofen/Tylenol)', cat: CAT.CARE, tags: ['always'] },
+  { name: 'Anti-diarrhea + electrolyte tabs', cat: CAT.CARE, tags: ['always'] },
+  { name: 'Allergy medication', cat: CAT.CARE, tags: ['always'] },
+  { name: 'Motion sickness tabs', cat: CAT.CARE, tags: ['road-trip','always'] },
+  { name: 'Melatonin / sleep aid', cat: CAT.CARE, tags: ['always'] },
+  { name: 'Band-aids + blister patches', cat: CAT.CARE, tags: ['always'], note: "Blister patches are travel gold." },
+  { name: 'Hand sanitizer', cat: CAT.CARE, tags: ['always'], liquid: true, ml: 60 },
+  { name: 'Tissues', cat: CAT.CARE, tags: ['always'] },
+  // Hair-type specific (kept general — choose what fits you)
+  { name: 'Travel hair tool (dual-voltage)', cat: CAT.CARE, tags: ['always'], note: "Check voltage if going abroad — many tools fry at 220V." },
+  { name: 'Heat protectant spray (decanted)', cat: CAT.CARE, tags: ['always'], liquid: true, ml: 50 },
+  { name: 'Leave-in conditioner / curl cream', cat: CAT.CARE, tags: ['always'], liquid: true, ml: 60 },
+  { name: 'Silk/satin sleep cap or pillowcase', cat: CAT.CARE, tags: ['always'] },
+  // Safety kit
+  { name: 'Door wedge / portable lock', cat: CAT.CARE, tags: ['always'], note: "Extra peace of mind in hotels & rentals." },
+  { name: 'RFID-blocking wallet or sleeve', cat: CAT.CARE, tags: ['always'] },
+  { name: 'AirTag / Bluetooth tracker in main bag', cat: CAT.CARE, tags: ['always'] },
+  { name: 'Hidden money pouch or bra wallet', cat: CAT.CARE, tags: ['always'] },
+  { name: 'Personal alarm / safety whistle', cat: CAT.CARE, tags: ['always'] },
+
+  // TECH
+  { name: 'Phone + cable', cat: CAT.TECH, tags: ['always'] },
+  { name: 'Universal travel adapter (multi-port)', cat: CAT.TECH, tags: ['always'], note: "Lisa: one compact charger can power everything." },
+  { name: 'Power bank (10000mAh+)', cat: CAT.TECH, tags: ['always'] },
+  { name: 'Wireless earbuds / headphones', cat: CAT.TECH, tags: ['always'] },
+  { name: 'Laptop or tablet + charger', cat: CAT.TECH, tags: ['business','always'] },
+  { name: 'E-reader', cat: CAT.TECH, tags: ['beach','always'] },
+  { name: 'Camera + spare battery', cat: CAT.TECH, tags: ['sightseeing'], note: "Lisa: Skip the fancy gear unless you'll actually use it." },
+  { name: 'Watch + charger', cat: CAT.TECH, tags: ['always'] },
+
+  // PERSONAL ITEM (carry-on essentials — Lisa's 6 buckets)
+  { name: 'Passport (+ photo copy)', cat: CAT.PERSONAL, tags: ['always'] },
+  { name: 'ID / driver license', cat: CAT.PERSONAL, tags: ['always'] },
+  { name: 'Boarding passes (digital + 1 printed)', cat: CAT.PERSONAL, tags: ['always'] },
+  { name: 'Wallet — cards & some local cash', cat: CAT.PERSONAL, tags: ['always'] },
+  { name: 'Travel insurance card / app', cat: CAT.PERSONAL, tags: ['always'] },
+  { name: 'Itinerary printout / saved offline', cat: CAT.PERSONAL, tags: ['always'] },
+  { name: 'Pen (for landing cards)', cat: CAT.PERSONAL, tags: ['always'] },
+  { name: 'Refillable water bottle (empty through security)', cat: CAT.PERSONAL, tags: ['always'] },
+  { name: 'Flight snacks', cat: CAT.PERSONAL, tags: ['always'] },
+  { name: 'Sleep mask', cat: CAT.PERSONAL, tags: ['always'] },
+  { name: 'Wax earplugs', cat: CAT.PERSONAL, tags: ['always'] },
+  { name: 'Something cozy (scarf / pashmina)', cat: CAT.PERSONAL, tags: ['always'], note: "Lisa: doubles as a blanket on cold flights." },
+  { name: 'One change of clothes (just in case)', cat: CAT.PERSONAL, tags: ['always'] },
+  { name: 'Toothbrush + small toothpaste', cat: CAT.PERSONAL, tags: ['always'] },
+  { name: 'Day-of medications', cat: CAT.PERSONAL, tags: ['always'] },
+
+  // FINAL PREP (admin / pre-trip)
+  { name: 'Buy travel insurance', cat: CAT.PREP, tags: ['always'], note: "Things go wrong — peace of mind is cheap." },
+  { name: 'Order or set up an eSIM', cat: CAT.PREP, tags: ['always'], note: "Data the minute you land = no panic." },
+  { name: 'Pack a no-foreign-transaction-fee credit card', cat: CAT.PREP, tags: ['always'] },
+  { name: 'Notify bank of travel dates', cat: CAT.PREP, tags: ['always'] },
+  { name: 'Check passport expiry (6+ months valid)', cat: CAT.PREP, tags: ['always'] },
+  { name: 'Confirm visa requirements', cat: CAT.PREP, tags: ['always'] },
+  { name: 'Download offline maps (Google / Maps.me)', cat: CAT.PREP, tags: ['always'] },
+  { name: 'Download translation app + offline language', cat: CAT.PREP, tags: ['always'] },
+  { name: 'Download local ride-hail / transit app', cat: CAT.PREP, tags: ['city'] },
+  { name: 'Save accommodations + addresses offline', cat: CAT.PREP, tags: ['always'] },
+  { name: 'Set up out-of-office / mail hold', cat: CAT.PREP, tags: ['always'] },
+  { name: 'Arrange pet / plant care', cat: CAT.PREP, tags: ['always'] },
+  { name: 'Refill prescriptions for full trip + buffer', cat: CAT.PREP, tags: ['always'] },
+  { name: 'Break in your walking shoes (2+ weeks before)', cat: CAT.PREP, tags: ['always'], note: "Lisa: Blisters can ruin a trip faster than a missed connection." },
+  { name: 'Charge power bank, watch, earbuds', cat: CAT.PREP, tags: ['always'] },
+  { name: 'Decant toiletries into refillable bottles', cat: CAT.PREP, tags: ['always'] },
+  { name: 'Weigh your bag (under airline carry-on limit)', cat: CAT.PREP, tags: ['always'] },
+  { name: 'Take photos of passport, cards, insurance', cat: CAT.PREP, tags: ['always'] },
+];
+
+const CATEGORY_META = {
+  [CAT.BAG]:        { title: 'The Bag',         num: 1, blurb: 'Packing smart starts with the bag itself.' },
+  [CAT.CLOTHING]:   { title: 'Clothing',        num: 3, blurb: 'Versatile pieces that mix, match, and do double duty.' },
+  [CAT.SHOES]:      { title: 'Shoes',           num: 4, blurb: 'Three pairs max. Versatile, practical, and already broken in.' },
+  [CAT.TOILETRIES]: { title: 'Toiletries',      num: 5, blurb: 'Solid > liquid. Multi-use. TSA-ready.' },
+  [CAT.CARE]:       { title: 'Personal Care & Safety', num: 5.5, blurb: 'Meds, hair, and a little peace of mind.' },
+  [CAT.TECH]:       { title: 'Tech & Gear',     num: 6, blurb: 'Skip the extras. One charger to rule them all.' },
+  [CAT.PERSONAL]:   { title: 'Personal Item',   num: 7, blurb: 'The bag that stays with you. Pack it smart.' },
+  [CAT.PREP]:       { title: 'Final Prep',      num: 8, blurb: 'The behind-the-scenes essentials that save you stress.' },
+};
+
+const CATEGORY_ORDER = [CAT.BAG, CAT.CLOTHING, CAT.SHOES, CAT.TOILETRIES, CAT.CARE, CAT.TECH, CAT.PERSONAL, CAT.PREP];
+
+const TRIP_TYPES = [
+  { id: 'city',           label: '🏛 City / Sightseeing' },
+  { id: 'beach',          label: '🏖 Beach' },
+  { id: 'hiking',         label: '🥾 Hiking / Outdoors' },
+  { id: 'business',       label: '💼 Business' },
+  { id: 'formal',         label: '✨ Formal Occasion' },
+  { id: 'road-trip',      label: '🚗 Road Trip' },
+  { id: 'winter-sports',  label: '⛷ Winter Sports' },
+];
+
+const CLIMATES = [
+  { id: 'hot',  label: '☀️ Hot' },
+  { id: 'mild', label: '🌤 Mild' },
+  { id: 'cold', label: '❄️ Cold' },
+];
+
+const ACTIVITIES = [
+  { id: 'gym',         label: '🏋️ Gym / Workouts' },
+  { id: 'swim',        label: '🏊 Swimming' },
+  { id: 'dinner',      label: '🍷 Nice dinners' },
+  { id: 'religious',   label: '🕌 Religious sites' },
+  { id: 'sightseeing', label: '📷 Sightseeing / Photos' },
+];
+
+const ACCOMMODATIONS = [
+  { id: 'hotel',   label: 'Hotel' },
+  { id: 'airbnb',  label: 'Airbnb / rental' },
+  { id: 'hostel',  label: 'Hostel' },
+  { id: 'friends', label: 'Friends / family' },
+];
+
+const PALETTE_COLORS = [
+  { id: 'black',     hex: '#1f1f1f', label: 'Black',     neutral: true },
+  { id: 'navy',      hex: '#1f324f', label: 'Navy',      neutral: true },
+  { id: 'gray',      hex: '#7c7c7c', label: 'Gray',      neutral: true },
+  { id: 'cream',     hex: '#efe4ce', label: 'Cream',     neutral: true },
+  { id: 'white',     hex: '#f6f3ec', label: 'White',     neutral: true },
+  { id: 'olive',     hex: '#7c8a6a', label: 'Olive',     neutral: true },
+  { id: 'tan',       hex: '#c5a878', label: 'Tan',       neutral: true },
+  { id: 'terracotta',hex: '#c97b5a', label: 'Terracotta',neutral: false },
+  { id: 'forest',    hex: '#3e5a3a', label: 'Forest',    neutral: false },
+  { id: 'burgundy',  hex: '#7a2a32', label: 'Burgundy',  neutral: false },
+  { id: 'mustard',   hex: '#c79427', label: 'Mustard',   neutral: false },
+  { id: 'blush',     hex: '#e3b6a7', label: 'Blush',     neutral: false },
+  { id: 'cobalt',    hex: '#2a5da5', label: 'Cobalt',    neutral: false },
+];
+
+const CUBE_COLORS = ['#c97b5a','#7c8a6a','#2a5da5','#c79427','#7a2a32','#5a4a3a','#3e5a3a','#e3b6a7'];
+
+/* ---------- Trip creation ---------- */
+function newTrip(input) {
+  const days = (input.startDate && input.endDate)
+    ? Math.max(1, daysBetween(input.startDate, input.endDate) + 1)
+    : (parseInt(input.days, 10) || 5);
+
+  const trip = {
+    id: uid(),
+    name: input.name?.trim() || (input.destination?.trim() ? `${input.destination.trim()} trip` : 'New trip'),
+    destination: input.destination?.trim() || '',
+    startDate: input.startDate || '',
+    endDate: input.endDate || '',
+    days,
+    climate: input.climate || 'mild',
+    types: input.types || [],
+    accommodation: input.accommodation || 'hotel',
+    laundry: !!input.laundry,
+    activities: input.activities || [],
+    palette: { neutrals: ['black','cream'], pop: ['terracotta'] },
+    items: [],
+    cubes: [
+      { id: uid(), name: 'Tops', color: CUBE_COLORS[0], capacity: 8 },
+      { id: uid(), name: 'Bottoms', color: CUBE_COLORS[1], capacity: 6 },
+      { id: uid(), name: 'Underwear & socks', color: CUBE_COLORS[2], capacity: 14 },
+      { id: uid(), name: 'Sleep / Activewear', color: CUBE_COLORS[3], capacity: 5 },
+    ],
+    created: Date.now(),
+  };
+  trip.items = seedItemsFor(trip);
+  return trip;
+}
+
+function itemApplies(seedItem, trip) {
+  const tags = seedItem.tags || [];
+  if (tags.includes('always')) return true;
+  if (tags.includes(trip.climate)) return true;
+  if (trip.types.some(t => tags.includes(t))) return true;
+  if (trip.activities.some(a => tags.includes(a))) return true;
+  return false;
+}
+
+function seedItemsFor(trip) {
+  const items = [];
+  for (const s of SEED) {
+    if (!itemApplies(s, trip)) continue;
+    let qty = s.qty || 1;
+    // Adapt clothing quantities to trip length + laundry availability
+    if (s.cat === CAT.CLOTHING) {
+      qty = adaptClothingQty(s, trip);
+    }
+    items.push({
+      id: uid(),
+      name: s.name,
+      cat: s.cat,
+      qty,
+      packed: false,
+      isNew: false,
+      liquid: !!s.liquid,
+      solid: !!s.solid,
+      ml: s.ml || 0,
+      note: s.note || '',
+      cubeId: null,
+    });
+  }
+  return items;
+}
+
+function adaptClothingQty(seedItem, trip) {
+  const d = trip.days;
+  const laundry = trip.laundry;
+  // Underwear / socks: ~ days, but cap at 7-8 if laundry available
+  if (/^underwear|^socks/i.test(seedItem.name)) {
+    return laundry ? Math.min(7, d) : Math.min(10, d);
+  }
+  if (/^bras /i.test(seedItem.name)) {
+    return d > 7 ? 3 : 2;
+  }
+  if (/t-shirts|short-sleeve/i.test(seedItem.name)) {
+    return laundry ? Math.min(5, Math.ceil(d/2)) : Math.min(7, Math.ceil(d/2));
+  }
+  if (/long-sleeve/i.test(seedItem.name)) {
+    return laundry ? 2 : Math.min(4, Math.ceil(d/3));
+  }
+  if (/pants|trousers/i.test(seedItem.name)) {
+    return Math.min(3, Math.max(2, Math.ceil(d/4)));
+  }
+  if (/shorts/i.test(seedItem.name)) {
+    return Math.min(3, Math.max(2, Math.ceil(d/4)));
+  }
+  return seedItem.qty || 1;
+}
+
+/* ---------- Renderers ---------- */
+function render() {
+  renderTopbar();
+  const main = $('#main');
+  main.innerHTML = '';
+  if (Store.state.screen === 'home') main.appendChild(renderHome());
+  else if (Store.state.screen === 'trip') main.appendChild(renderTrip());
+}
+
+function renderTopbar() {
+  const host = $('#topbarActions');
+  host.innerHTML = '';
+  if (Store.state.screen === 'trip') {
+    host.appendChild(h('button', { class: 'btn btn-ghost', onClick: () => { Store.state.screen = 'home'; render(); } }, '← All trips'));
+    host.appendChild(h('button', { class: 'btn', onClick: () => window.print() }, '🖨 Print'));
+    host.appendChild(h('button', { class: 'btn', onClick: exportActiveTrip }, '⇩ Export'));
+  } else {
+    host.appendChild(h('button', { class: 'btn btn-primary', onClick: () => openWizard() }, '+ Plan a new trip'));
+  }
+}
+
+/* ---------- Home screen ---------- */
+function renderHome() {
+  const trips = Object.values(Store.state.trips).sort((a,b) => b.created - a.created);
+  const root = h('div', { class: 'stack' });
+
+  // Hero
+  const hero = h('div', { class: 'hero' });
+  hero.appendChild(h('h1', {}, 'Pack lighter, ', h('span', {}, 'smarter & better.')));
+  hero.appendChild(h('p', { class: 'lead' }, 'A friendly packing app built on Lisa & Matt\'s 7-step system from Ready Jet Roam. Tell it about your trip, get a smart list, check things off as you pack.'));
+  hero.appendChild(h('div', { class: 'hero-cta' },
+    h('button', { class: 'btn btn-primary', onClick: () => openWizard() }, '+ Plan a new trip'),
+    trips.length ? h('button', { class: 'btn', onClick: () => openTrip(trips[0].id) }, 'Continue last trip →') : null,
+  ));
+  root.appendChild(hero);
+
+  // Trip grid
+  if (trips.length === 0) {
+    root.appendChild(renderEmptyHome());
+  } else {
+    root.appendChild(h('div', { class: 'section-head' },
+      h('h2', {}, 'Your trips'),
+      h('span', { class: 'muted' }, `${trips.length} trip${trips.length === 1 ? '' : 's'} saved locally`),
+    ));
+    const grid = h('div', { class: 'trip-grid' });
+    for (const trip of trips) grid.appendChild(renderTripCard(trip));
+    grid.appendChild(renderNewTripCard());
+    root.appendChild(grid);
+  }
+
+  // Lisa's seven steps overview
+  root.appendChild(renderLisaPrinciples());
+
+  return root;
+}
+
+function renderEmptyHome() {
+  const card = h('div', { class: 'card center' });
+  card.appendChild(h('h3', {}, 'No trips yet'));
+  card.appendChild(h('p', {}, 'Tell me about your next trip and I\'ll build a tailored packing list — Lisa\'s 7 steps, your climate, your activities, no fantasy-self items.'));
+  card.appendChild(h('button', { class: 'btn btn-primary', onClick: () => openWizard() }, '+ Plan a new trip'));
+  return card;
+}
+
+function renderTripCard(trip) {
+  const total = trip.items.length;
+  const packed = trip.items.filter(i => i.packed).length;
+  const pct = total === 0 ? 0 : Math.round(packed / total * 100);
+
+  const daysToGo = trip.startDate ? daysBetween(todayISO(), trip.startDate) : null;
+  const countdownLabel = daysToGo == null ? '' :
+      daysToGo > 0 ? `${daysToGo} day${daysToGo === 1 ? '' : 's'} to go` :
+      daysToGo === 0 ? 'Today!' :
+      `Returned ${Math.abs(daysToGo)}d ago`;
+
+  const card = h('div', { class: 'trip-card', onClick: () => openTrip(trip.id) });
+
+  card.appendChild(h('button', {
+    class: 'menu-btn',
+    title: 'Delete trip',
+    onClick: (e) => { e.stopPropagation(); confirmDelete(trip); }
+  }, '×'));
+
+  card.appendChild(h('div', { class: 'destination' }, trip.destination || trip.name));
+  card.appendChild(h('div', { class: 'meta' },
+    [trip.startDate && trip.endDate ? `${fmtDate(trip.startDate)} – ${fmtDate(trip.endDate)}` : `${trip.days} days`,
+     countdownLabel].filter(Boolean).join(' • ')
+  ));
+
+  const chips = h('div', { class: 'chips' });
+  chips.appendChild(h('span', { class: 'chip accent' }, CLIMATES.find(c=>c.id===trip.climate)?.label || trip.climate));
+  for (const t of trip.types) {
+    const meta = TRIP_TYPES.find(x => x.id === t);
+    if (meta) chips.appendChild(h('span', { class: 'chip' }, meta.label));
+  }
+  card.appendChild(chips);
+
+  const prog = h('div', { class: 'progress' });
+  const bar = h('div', { class: 'progress-bar' }, h('span', { style: `width:${pct}%` }));
+  prog.appendChild(bar);
+  prog.appendChild(h('div', { class: 'progress-meta' },
+    h('span', {}, `${packed} / ${total} packed`),
+    h('span', {}, `${pct}%`),
+  ));
+  card.appendChild(prog);
+
+  return card;
+}
+
+function renderNewTripCard() {
+  return h('div', { class: 'trip-card new', onClick: () => openWizard() },
+    h('div', { class: 'plus' }, '+'),
+    h('div', {}, 'Plan a new trip'),
+  );
+}
+
+function renderLisaPrinciples() {
+  const card = h('div', { class: 'card' });
+  card.appendChild(h('h2', {}, 'Lisa\'s 7-step system'));
+  card.appendChild(h('p', { class: 'lead' }, 'The whole app is built around this. No fluff — just what actually works after years of full-time travel.'));
+  const grid = h('div', { class: 'row cols-2' });
+  const principles = [
+    ['1. Start with the right bag', 'Carry-on size, lightweight, two big wheels, simple interior.'],
+    ['2. Use packing cubes', 'Group by type or activity. Slide them straight into drawers on arrival.'],
+    ['3. Choose versatile clothing', 'A neutral color palette + a few pops. Layers > one-trick pieces.'],
+    ['4. Simplify your shoes', 'Three pairs max: walking, dressy, specific-purpose. Already broken in.'],
+    ['5. Rethink your toiletries', 'Solid > liquid. Multi-use products. Contain the mess.'],
+    ['6. Skip the \'extra\' stuff', 'If you don\'t use it in a typical week at home, leave it.'],
+    ['7. Pack your personal item', 'Docs, tech, meds, snacks, sleep kit, one change of clothes.'],
+  ];
+  for (const [t, d] of principles) {
+    grid.appendChild(h('div', {},
+      h('h3', {}, t),
+      h('p', {}, d),
+    ));
+  }
+  card.appendChild(grid);
+  card.appendChild(h('div', { class: 'quote' }, LISA_QUOTES[5].text, h('cite', {}, '— ' + LISA_QUOTES[5].source)));
+  return card;
+}
+
+/* ---------- Trip dashboard ---------- */
+function openTrip(id) {
+  Store.state.activeTripId = id;
+  Store.state.screen = 'trip';
+  Store.state.tab = 'overview';
+  Store.save();
+  render();
+}
+
+function renderTrip() {
+  const trip = Store.trip();
+  if (!trip) {
+    Store.state.screen = 'home';
+    return renderHome();
+  }
+
+  const root = h('div', { class: 'stack' });
+
+  // Header card
+  const head = h('div', { class: 'card' });
+  const headTop = h('div', { class: 'section-head' });
+  const titleBlock = h('div', {});
+  titleBlock.appendChild(h('h2', {}, trip.destination || trip.name));
+  const subParts = [];
+  if (trip.startDate && trip.endDate) subParts.push(`${fmtDate(trip.startDate)} – ${fmtDate(trip.endDate)}`);
+  subParts.push(`${trip.days} day${trip.days === 1 ? '' : 's'}`);
+  subParts.push(CLIMATES.find(c=>c.id===trip.climate)?.label || trip.climate);
+  if (trip.laundry) subParts.push('🧺 laundry available');
+  titleBlock.appendChild(h('p', { class: 'lead' }, subParts.join('  •  ')));
+
+  const chips = h('div', { class: 'chips' });
+  for (const t of trip.types) {
+    const meta = TRIP_TYPES.find(x => x.id === t);
+    if (meta) chips.appendChild(h('span', { class: 'chip accent' }, meta.label));
+  }
+  for (const a of trip.activities) {
+    const meta = ACTIVITIES.find(x => x.id === a);
+    if (meta) chips.appendChild(h('span', { class: 'chip sage' }, meta.label));
+  }
+  titleBlock.appendChild(chips);
+  headTop.appendChild(titleBlock);
+  headTop.appendChild(h('div', {},
+    h('button', { class: 'btn btn-ghost btn-sm', onClick: () => openWizard(trip) }, '✎ Edit trip'),
+  ));
+  head.appendChild(headTop);
+  root.appendChild(head);
+
+  // Tabs
+  const tabsCard = h('div', { class: 'card', style: 'padding-top: .25rem;' });
+  const tabs = h('div', { class: 'tabs' });
+
+  const TABS = [
+    { id: 'overview', label: 'Overview', icon: '🧭' },
+    ...CATEGORY_ORDER.map(catId => ({ id: catId, label: CATEGORY_META[catId].title, icon: catIcon(catId) }))
+  ];
+
+  for (const tab of TABS) {
+    const btn = h('button', {
+      class: 'tab' + (Store.state.tab === tab.id ? ' active' : ''),
+      onClick: () => { Store.state.tab = tab.id; render(); }
+    }, tab.icon + ' ' + tab.label);
+    if (Store.state.tab === tab.id) btn.classList.add('active');
+
+    // badge
+    if (tab.id !== 'overview') {
+      const items = trip.items.filter(i => i.cat === tab.id);
+      const packed = items.filter(i => i.packed).length;
+      btn.appendChild(h('span', { class: 'tab-badge' }, `${packed}/${items.length}`));
+    }
+    tabs.appendChild(btn);
+  }
+  tabsCard.appendChild(tabs);
+
+  const panel = h('div', { class: 'tab-panel' });
+  if (Store.state.tab === 'overview') panel.appendChild(renderOverviewTab(trip));
+  else panel.appendChild(renderCategoryTab(trip, Store.state.tab));
+  tabsCard.appendChild(panel);
+
+  root.appendChild(tabsCard);
+  return root;
+}
+
+function catIcon(cat) {
+  return {
+    [CAT.BAG]: '🎒',
+    [CAT.CLOTHING]: '👕',
+    [CAT.SHOES]: '👟',
+    [CAT.TOILETRIES]: '🧴',
+    [CAT.CARE]: '💊',
+    [CAT.TECH]: '🔌',
+    [CAT.PERSONAL]: '🛂',
+    [CAT.PREP]: '✅',
+  }[cat];
+}
+
+/* ---------- Overview tab ---------- */
+function renderOverviewTab(trip) {
+  const root = h('div', { class: 'stack' });
+
+  // Countdown
+  if (trip.startDate) {
+    const d = daysBetween(todayISO(), trip.startDate);
+    const cd = h('div', { class: 'countdown' });
+    cd.appendChild(h('div', {},
+      h('div', { class: 'big' }, d > 0 ? d : d === 0 ? 'Today' : 'Welcome back'),
+      h('div', { class: 'label' }, d > 0 ? `day${d === 1 ? '' : 's'} until ${trip.destination || 'your trip'}` : ''),
+    ));
+    const total = trip.items.length;
+    const packed = trip.items.filter(i => i.packed).length;
+    const pct = total === 0 ? 0 : Math.round(packed / total * 100);
+    cd.appendChild(h('div', { style: 'text-align: right;' },
+      h('div', { class: 'big' }, pct + '%'),
+      h('div', { class: 'label' }, `${packed} of ${total} packed`),
+    ));
+    root.appendChild(cd);
+  }
+
+  // Dash grid: stats + tip
+  const grid = h('div', { class: 'dash-grid' });
+
+  // Left: progress per section
+  const left = h('div', { class: 'card' });
+  left.appendChild(h('h3', {}, 'Progress by section'));
+  for (const cat of CATEGORY_ORDER) {
+    const items = trip.items.filter(i => i.cat === cat);
+    if (items.length === 0) continue;
+    const packed = items.filter(i => i.packed).length;
+    const pct = items.length === 0 ? 0 : Math.round(packed/items.length*100);
+    const row = h('div', { style: 'margin: .65rem 0; cursor: pointer;', onClick: () => { Store.state.tab = cat; render(); } });
+    row.appendChild(h('div', { style: 'display: flex; justify-content: space-between; font-size: .9rem; margin-bottom: .25rem;' },
+      h('span', {}, `${catIcon(cat)} ${CATEGORY_META[cat].title}`),
+      h('span', { class: 'muted' }, `${packed} / ${items.length}`)
+    ));
+    row.appendChild(h('div', { class: 'progress-bar' }, h('span', { style: `width:${pct}%` })));
+    left.appendChild(row);
+  }
+
+  // Right: stats + tip
+  const right = h('div', {});
+  const stats = h('div', { class: 'card' });
+  stats.appendChild(h('h3', {}, 'Quick stats'));
+  const liquids = totalLiquids(trip);
+  const newItems = trip.items.filter(i => i.isNew).length;
+  const shoesCount = trip.items.filter(i => i.cat === CAT.SHOES).length;
+  stats.appendChild(h('div', { class: 'stat-row' },
+    h('div', { class: 'stat' }, h('span', { class: 'num' }, totalItemCount(trip)), h('span', { class: 'label' }, 'Total items')),
+    h('div', { class: 'stat' }, h('span', { class: 'num' }, `${liquids.ml}ml`), h('span', { class: 'label' }, 'Liquids')),
+    h('div', { class: 'stat' }, h('span', { class: 'num' }, shoesCount), h('span', { class: 'label' }, 'Shoe pairs')),
+    h('div', { class: 'stat' }, h('span', { class: 'num' }, newItems), h('span', { class: 'label' }, 'New items')),
+  ));
+
+  // Guardrails
+  if (shoesCount > 3) {
+    stats.appendChild(h('div', { class: 'tip warn' },
+      h('div', { class: 'tip-mark' }, '!'),
+      h('div', {},
+        h('h4', {}, 'Shoe count'),
+        h('p', {}, `You've got ${shoesCount} shoe types listed. Lisa's rule: three pairs max — walking, dressy, specific-purpose.`)
+      )
+    ));
+  }
+  if (liquids.ml > 1000) {
+    stats.appendChild(h('div', { class: 'tip danger' },
+      h('div', { class: 'tip-mark' }, '!'),
+      h('div', {},
+        h('h4', {}, 'Over TSA liquid allowance'),
+        h('p', {}, `Liquids total ${liquids.ml}ml — over the 1000ml carry-on limit. Switch some to solid versions.`)
+      )
+    ));
+  }
+  if (newItems > 0) {
+    stats.appendChild(h('div', { class: 'tip warn' },
+      h('div', { class: 'tip-mark' }, '!'),
+      h('div', {},
+        h('h4', {}, 'Untested items flagged'),
+        h('p', {}, `${newItems} item${newItems===1?' is':'s are'} marked new. Lisa: travel isn't the time to test new clothes that "might work." Try them at home first.`)
+      )
+    ));
+  }
+  right.appendChild(stats);
+
+  // Lisa quote
+  const q = LISA_QUOTES[Math.floor((trip.id.charCodeAt(0)+trip.id.charCodeAt(1)) % LISA_QUOTES.length)];
+  const tipCard = h('div', { class: 'card' });
+  tipCard.appendChild(h('h3', {}, 'A word from Lisa'));
+  tipCard.appendChild(h('div', { class: 'quote' }, q.text, h('cite', {}, '— ' + q.source)));
+  right.appendChild(tipCard);
+
+  grid.appendChild(left);
+  grid.appendChild(right);
+  root.appendChild(grid);
+
+  // Timeline
+  if (trip.startDate) {
+    root.appendChild(renderTimeline(trip));
+  }
+
+  return root;
+}
+
+function renderTimeline(trip) {
+  const d = daysBetween(todayISO(), trip.startDate);
+  const items = [
+    { when: 'T-14', days: 14, tasks: ['Order/activate your eSIM', 'Buy travel insurance', 'Check passport expiry (6+ months valid)', 'Confirm visa requirements', 'Start breaking in walking shoes'] },
+    { when: 'T-7',  days: 7,  tasks: ['Refill prescriptions for the full trip + buffer', 'Notify your bank of travel dates', 'Download offline maps + translation app', 'Save accommodations/addresses offline'] },
+    { when: 'T-2',  days: 2,  tasks: ['Charge power bank, watch, earbuds', 'Decant toiletries into refillable bottles', 'Take photos of passport, cards, insurance'] },
+    { when: 'T-1',  days: 1,  tasks: ['Lay everything out — does it fit in your cubes?', 'Weigh your bag (under airline carry-on limit)', 'Confirm flight time + check-in'] },
+    { when: 'Day of', days: 0, tasks: ['Wallet, phone, passport in personal item', 'Empty water bottle through security', 'Take a deep breath. You\'re ready.'] },
+  ];
+  const card = h('div', { class: 'card' });
+  card.appendChild(h('h3', {}, 'Pre-departure timeline'));
+  card.appendChild(h('p', { class: 'muted' }, 'Roughly when to handle each thing. Adjust to your own pace.'));
+  const tl = h('div', { class: 'timeline' });
+  for (const row of items) {
+    const cls = d < row.days ? 'timeline-row done' : d === row.days ? 'timeline-row active' : 'timeline-row';
+    const node = h('div', { class: cls });
+    node.appendChild(h('div', { class: 'timeline-when' }, row.when));
+    const task = h('div', { class: 'timeline-task' },
+      h('strong', {}, row.days === 0 ? 'Departure day' : `${row.days} day${row.days===1?'':'s'} before`),
+    );
+    const ul = h('ul', {});
+    for (const t of row.tasks) ul.appendChild(h('li', {}, t));
+    task.appendChild(ul);
+    node.appendChild(task);
+    tl.appendChild(node);
+  }
+  card.appendChild(tl);
+  return card;
+}
+
+/* ---------- Category tab ---------- */
+function renderCategoryTab(trip, cat) {
+  const meta = CATEGORY_META[cat];
+  const root = h('div', { class: 'stack' });
+
+  // Section header
+  const head = h('div', {});
+  head.appendChild(h('h3', {}, h('span', { class: 'num' }, meta.num + '.'), ' ', meta.title));
+  head.appendChild(h('p', { class: 'lead' }, meta.blurb));
+  root.appendChild(head);
+
+  // Category-specific extras
+  if (cat === CAT.BAG)        root.appendChild(renderBagExtras(trip));
+  if (cat === CAT.CLOTHING)   root.appendChild(renderClothingExtras(trip));
+  if (cat === CAT.SHOES)      root.appendChild(renderShoesExtras(trip));
+  if (cat === CAT.TOILETRIES) root.appendChild(renderToiletriesExtras(trip));
+  if (cat === CAT.CARE)       root.appendChild(renderCareExtras(trip));
+  if (cat === CAT.TECH)       root.appendChild(renderTechExtras(trip));
+  if (cat === CAT.PERSONAL)   root.appendChild(renderPersonalExtras(trip));
+  if (cat === CAT.PREP)       root.appendChild(renderPrepExtras(trip));
+
+  // Item list
+  root.appendChild(renderItemList(trip, cat));
+
+  // Lisa pro tip
+  root.appendChild(renderCategoryTip(cat));
+
+  return root;
+}
+
+function renderItemList(trip, cat) {
+  const items = trip.items.filter(i => i.cat === cat);
+  const list = h('div', { class: 'item-list' });
+
+  // Sort: unpacked first, then packed
+  items.sort((a, b) => (a.packed - b.packed));
+
+  for (const it of items) list.appendChild(renderItem(trip, it));
+
+  // Add item input
+  const addWrap = h('div', { class: 'add-item' });
+  const input = h('input', { type: 'text', placeholder: 'Add an item…' });
+  const add = () => {
+    const v = input.value.trim();
+    if (!v) return;
+    trip.items.push({
+      id: uid(), name: v, cat, qty: 1, packed: false, isNew: false,
+      liquid: false, solid: false, ml: 0, note: '', cubeId: null,
+    });
+    input.value = '';
+    Store.save();
+    render();
+  };
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
+  addWrap.appendChild(input);
+  addWrap.appendChild(h('button', { class: 'btn', onClick: add }, '+ Add'));
+
+  const wrap = h('div', {});
+  wrap.appendChild(list);
+  wrap.appendChild(addWrap);
+  return wrap;
+}
+
+function renderItem(trip, item) {
+  const row = h('div', { class: 'item' + (item.packed ? ' packed' : '') });
+
+  const check = h('input', {
+    type: 'checkbox', class: 'item-check', checked: item.packed,
+    onChange: (e) => { item.packed = e.target.checked; Store.save(); render(); }
+  });
+
+  const nameWrap = h('div', { class: 'item-name' }, item.name);
+  if (item.cat === CAT.CLOTHING) {
+    const flag = h('button', {
+      class: 'btn btn-sm btn-ghost', title: 'Mark as new / untested',
+      style: 'padding: .15rem .4rem; font-size: .72rem;',
+      onClick: () => { item.isNew = !item.isNew; Store.save(); render(); }
+    }, item.isNew ? '⚠ new' : '+ flag new');
+    if (item.isNew) flag.classList.add('btn-danger');
+    nameWrap.appendChild(document.createTextNode(' '));
+    nameWrap.appendChild(flag);
+  }
+
+  const meta = h('div', { class: 'item-meta' });
+  if (item.liquid) meta.appendChild(h('span', { class: 'pill liquid' }, item.ml ? `liquid ${item.ml}ml` : 'liquid'));
+  if (item.solid)  meta.appendChild(h('span', { class: 'pill solid' }, 'solid'));
+  if (item.isNew)  meta.appendChild(h('span', { class: 'pill new' }, 'untested'));
+
+  const qtyInput = h('input', {
+    type: 'number', min: 1, max: 99, value: item.qty, class: 'item-qty',
+    onChange: (e) => { item.qty = Math.max(1, parseInt(e.target.value, 10) || 1); Store.save(); render(); }
+  });
+
+  const remove = h('button', {
+    class: 'item-remove', title: 'Remove',
+    onClick: () => {
+      trip.items = trip.items.filter(i => i.id !== item.id);
+      Store.save(); render();
+    }
+  }, '×');
+
+  row.appendChild(check);
+  row.appendChild(nameWrap);
+  row.appendChild(meta);
+  row.appendChild(qtyInput);
+  row.appendChild(remove);
+
+  const wrap = h('div', {});
+  wrap.appendChild(row);
+  if (item.note) wrap.appendChild(h('div', { class: 'item-note' }, '💡 ' + item.note));
+  return wrap;
+}
+
+/* ---------- Per-category extras ---------- */
+function renderBagExtras(trip) {
+  const card = h('div', { class: 'card' });
+  card.appendChild(h('h4', {}, 'What makes a good main bag'));
+  const grid = h('div', { class: 'row cols-2' });
+  const checks = [
+    ['Size', 'Carry-on size (~22×14×9"). Fits overhead, skips baggage claim.'],
+    ['Weight', "Every empty pound counts. Lightweight but durable. Avoid 9-lb hard-shells."],
+    ['Wheels', 'Two big wheels handle cobblestones, curbs and stairs better than spinners.'],
+    ['Interior', 'One main compartment is better than a maze of zippers — works with cubes.'],
+  ];
+  for (const [t, d] of checks) {
+    grid.appendChild(h('div', {},
+      h('h4', { style: 'color: var(--accent-ink); margin-bottom: .2rem;' }, t),
+      h('p', { style: 'font-size: .9rem;' }, d),
+    ));
+  }
+  card.appendChild(grid);
+
+  // Cube planner
+  card.appendChild(h('hr', { class: 'divider' }));
+  card.appendChild(h('h4', {}, 'Your packing cubes'));
+  card.appendChild(h('p', { class: 'muted', style: 'font-size:.85rem;' }, "Lisa: Don't overstuff. You still want to see what's in them at a glance."));
+  for (const cube of trip.cubes) {
+    const count = trip.items.filter(i => i.cubeId === cube.id).length;
+    const cubeNode = h('div', { class: 'cube' });
+    const head = h('div', { class: 'cube-head' });
+    head.appendChild(h('span', { class: 'cube-color', style: `background:${cube.color}` }));
+    const nameInput = h('input', { type: 'text', class: 'cube-name', value: cube.name });
+    nameInput.addEventListener('change', () => { cube.name = nameInput.value; Store.save(); });
+    head.appendChild(nameInput);
+    head.appendChild(h('span', { class: 'cube-fill' + (count > cube.capacity ? ' over' : '') }, `${count} / ${cube.capacity}`));
+    head.appendChild(h('button', {
+      class: 'btn btn-sm btn-ghost', title: 'Remove cube',
+      onClick: () => {
+        if (!confirm('Remove this cube?')) return;
+        trip.items.forEach(i => { if (i.cubeId === cube.id) i.cubeId = null; });
+        trip.cubes = trip.cubes.filter(c => c.id !== cube.id);
+        Store.save(); render();
+      }
+    }, '×'));
+    cubeNode.appendChild(head);
+
+    const assigned = trip.items.filter(i => i.cubeId === cube.id);
+    if (assigned.length) {
+      const ul = h('div', { style: 'font-size:.85rem; color: var(--ink-2); margin: .25rem 0 .5rem;' });
+      ul.appendChild(h('span', {}, assigned.map(i => i.name).join(', ')));
+      cubeNode.appendChild(ul);
+    }
+
+    // assign-to dropdown
+    const assignable = trip.items.filter(i => !i.cubeId && [CAT.CLOTHING].includes(i.cat));
+    if (assignable.length) {
+      const select = h('select', { style: 'flex:1' });
+      select.appendChild(h('option', { value: '' }, '+ Assign item to this cube…'));
+      for (const i of assignable) select.appendChild(h('option', { value: i.id }, i.name));
+      select.addEventListener('change', () => {
+        const it = trip.items.find(x => x.id === select.value);
+        if (it) { it.cubeId = cube.id; Store.save(); render(); }
+      });
+      cubeNode.appendChild(select);
+    }
+    card.appendChild(cubeNode);
+  }
+  card.appendChild(h('button', {
+    class: 'btn btn-sm', onClick: () => {
+      const c = CUBE_COLORS[trip.cubes.length % CUBE_COLORS.length];
+      trip.cubes.push({ id: uid(), name: 'New cube', color: c, capacity: 6 });
+      Store.save(); render();
+    }
+  }, '+ Add cube'));
+
+  return card;
+}
+
+function renderClothingExtras(trip) {
+  const card = h('div', { class: 'card' });
+  card.appendChild(h('h4', {}, 'Capsule wardrobe palette'));
+  card.appendChild(h('p', { class: 'muted', style: 'font-size:.88rem;' }, 'Pick 2–3 neutrals + 1 pop color. Everything you bring should mix and match.'));
+
+  // Palette swatches
+  const palette = h('div', { class: 'palette' });
+  for (const c of PALETTE_COLORS) {
+    const arr = c.neutral ? trip.palette.neutrals : trip.palette.pop;
+    const checked = arr.includes(c.id);
+    const sw = h('div', {
+      class: 'swatch' + (checked ? ' checked' : ''),
+      style: `background:${c.hex}`, title: c.label + (c.neutral ? ' (neutral)' : ' (pop)'),
+      onClick: () => {
+        const key = c.neutral ? 'neutrals' : 'pop';
+        const a = trip.palette[key];
+        const idx = a.indexOf(c.id);
+        if (idx >= 0) a.splice(idx, 1); else a.push(c.id);
+        Store.save(); render();
+      }
+    });
+    palette.appendChild(sw);
+  }
+  card.appendChild(palette);
+
+  // Outfit calc
+  const tops = trip.items.filter(i => /t-shirts|long-sleeve|tops/i.test(i.name) && i.cat === CAT.CLOTHING)
+                         .reduce((s,i) => s + i.qty, 0);
+  const bottoms = trip.items.filter(i => /pants|jeans|shorts|skirt/i.test(i.name) && i.cat === CAT.CLOTHING)
+                            .reduce((s,i) => s + i.qty, 0);
+  const layers = trip.items.filter(i => /sweater|cardigan|blazer|jacket|shell/i.test(i.name) && i.cat === CAT.CLOTHING)
+                           .reduce((s,i) => s + i.qty, 0);
+  const outfits = tops * bottoms;
+
+  card.appendChild(h('div', { class: 'stat-row', style: 'margin-top:.75rem' },
+    h('div', { class: 'stat' }, h('span', { class: 'num' }, tops), h('span', { class: 'label' }, 'tops')),
+    h('div', { class: 'stat' }, h('span', { class: 'num' }, bottoms), h('span', { class: 'label' }, 'bottoms')),
+    h('div', { class: 'stat' }, h('span', { class: 'num' }, layers), h('span', { class: 'label' }, 'layers')),
+    h('div', { class: 'stat' }, h('span', { class: 'num' }, outfits), h('span', { class: 'label' }, 'mix-match outfits')),
+  ));
+
+  if (outfits > 0 && outfits < trip.days && !trip.laundry) {
+    card.appendChild(h('div', { class: 'tip warn' },
+      h('div', { class: 'tip-mark' }, '?'),
+      h('div', {},
+        h('h4', {}, 'Outfit math'),
+        h('p', {}, `You can mix ${outfits} outfits for a ${trip.days}-day trip with no laundry. That's usually plenty — Lisa: you don't need a different outfit every day. But if you want more flexibility, add one more top or bottom.`)
+      )
+    ));
+  } else if (outfits > trip.days * 2) {
+    card.appendChild(h('div', { class: 'tip warn' },
+      h('div', { class: 'tip-mark' }, '?'),
+      h('div', {},
+        h('h4', {}, 'Possibly overpacking'),
+        h('p', {}, `That math gives you ${outfits} outfit combinations for ${trip.days} days. You probably don't need that many — try cutting a top or bottom.`)
+      )
+    ));
+  }
+
+  return card;
+}
+
+function renderShoesExtras(trip) {
+  const count = trip.items.filter(i => i.cat === CAT.SHOES).length;
+  const card = h('div', { class: 'card' });
+  card.appendChild(h('h4', {}, 'The three-pair rule'));
+  card.appendChild(h('div', { class: 'row cols-2' },
+    h('div', {}, h('h4', { style: 'color: var(--accent-ink);' }, '👟 Walking'), h('p', { style: 'font-size:.9rem;' }, 'Comfortable, supportive, and already broken in.')),
+    h('div', {}, h('h4', { style: 'color: var(--accent-ink);' }, '👠 Dressy'), h('p', { style: 'font-size:.9rem;' }, 'Something for dinners or nicer settings.')),
+    h('div', {}, h('h4', { style: 'color: var(--accent-ink);' }, '🩴 Specific'), h('p', { style: 'font-size:.9rem;' }, 'Beach, workouts, or lounging — flip-flops, gym shoes, etc.')),
+    h('div', {}, h('h4', { style: 'color: var(--accent-ink);' }, '🚫 New'), h('p', { style: 'font-size:.9rem;' }, 'Never bring brand-new shoes. Blisters can ruin a trip.')),
+  ));
+  if (count > 3) {
+    card.appendChild(h('div', { class: 'tip warn' },
+      h('div', { class: 'tip-mark' }, '!'),
+      h('div', {},
+        h('h4', {}, `You've listed ${count} shoe types`),
+        h('p', {}, 'Three pairs max is Lisa\'s rule. Each pair is bulky, heavy, and awkward to pack — pick the most versatile three.')
+      )
+    ));
+  }
+  return card;
+}
+
+function renderToiletriesExtras(trip) {
+  const liq = totalLiquids(trip);
+  const card = h('div', { class: 'card' });
+  card.appendChild(h('h4', {}, 'TSA liquid tracker'));
+  card.appendChild(h('p', { class: 'muted', style: 'font-size:.88rem;' }, 'Carry-on limit: 1000ml total, each container ≤100ml. Solids don\'t count.'));
+
+  const pct = Math.min(100, Math.round(liq.ml / 1000 * 100));
+  const wrap = h('div', { class: 'liquid-bar' + (liq.ml > 1000 ? ' over' : '') });
+  wrap.appendChild(h('div', { class: 'progress-bar' }, h('span', { style: `width:${pct}%` })));
+  wrap.appendChild(h('div', { class: 'progress-meta' },
+    h('span', {}, `${liq.ml}ml / 1000ml`),
+    h('span', {}, `${liq.count} liquid item${liq.count===1?'':'s'} • ${liq.solid} solid swap${liq.solid===1?'':'s'}`),
+  ));
+  card.appendChild(wrap);
+
+  card.appendChild(h('div', { class: 'tip' },
+    h('div', { class: 'tip-mark' }, '✦'),
+    h('div', {},
+      h('h4', {}, 'Solid &gt; liquid'),
+      h('p', {}, 'Shampoo bars, conditioner bars, toothpaste tabs, solid deodorant, solid perfume — compact, no spills, no liquid-allowance hit.'),
+    )
+  ));
+
+  if (liq.overLimit.length) {
+    card.appendChild(h('div', { class: 'tip danger' },
+      h('div', { class: 'tip-mark' }, '!'),
+      h('div', {},
+        h('h4', {}, 'Containers over 100ml'),
+        h('p', {}, liq.overLimit.map(i => i.name).join(', ') + ' — decant into refillable bottles ≤100ml.'),
+      )
+    ));
+  }
+  return card;
+}
+
+function renderCareExtras(trip) {
+  const card = h('div', { class: 'card' });
+  card.appendChild(h('h4', {}, 'Health, hair & a little peace of mind'));
+  card.appendChild(h('p', { style: 'font-size:.9rem;' }, "This section covers the stuff that doesn't fit cleanly into toiletries: meds, hair tools, and a few items that make travel feel safer and more comfortable."));
+  card.appendChild(h('div', { class: 'tip' },
+    h('div', { class: 'tip-mark' }, '✦'),
+    h('div', {},
+      h('h4', {}, 'Voltage check'),
+      h('p', {}, 'Hair tools fry at 220V if they\'re not dual-voltage. Check the base of the tool before you fly abroad.'),
+    )
+  ));
+  card.appendChild(h('div', { class: 'tip' },
+    h('div', { class: 'tip-mark' }, '✦'),
+    h('div', {},
+      h('h4', {}, 'Meds + a script copy'),
+      h('p', {}, 'Keep prescriptions in their original bottles. Carry a written script or photo of the label in case you need a refill abroad.'),
+    )
+  ));
+  return card;
+}
+
+function renderTechExtras(trip) {
+  const card = h('div', { class: 'card' });
+  card.appendChild(h('h4', {}, 'Skip the extras'));
+  card.appendChild(h('p', { style: 'font-size:.9rem;' }, "Lisa: A compact, universal charger with multiple ports can power everything you need. Most hotels and Airbnbs have hair dryers, beach towels, and even some beach gear if you ask."));
+  card.appendChild(h('div', { class: 'tip' },
+    h('div', { class: 'tip-mark' }, '✦'),
+    h('div', {},
+      h('h4', {}, 'Ask before you pack'),
+      h('p', {}, "Will your accommodation already have it? Hair dryer, iron, towels, kitchen basics — most places provide them. Don't duplicate."),
+    )
+  ));
+  return card;
+}
+
+function renderPersonalExtras(trip) {
+  const card = h('div', { class: 'card' });
+  card.appendChild(h('h4', {}, "Lisa's 6 buckets for your personal item"));
+  const buckets = [
+    ['🛂 Travel documents', 'Passport, wallet, boarding passes, ID'],
+    ['🔌 Tech', 'Phone, headphones, laptop, chargers, power bank'],
+    ['💊 Health + comfort', 'Medications, tissues, lip balm'],
+    ['🍎 In-flight essentials', 'Snacks, refillable water bottle (empty until through security)'],
+    ['😴 Sleep kit', 'Sleep mask, wax earplugs, something cozy to keep warm'],
+    ['👕 One change of clothes', 'In case your main bag goes missing or gets delayed'],
+  ];
+  const grid = h('div', { class: 'row cols-2' });
+  for (const [t, d] of buckets) {
+    grid.appendChild(h('div', {},
+      h('h4', { style: 'color: var(--accent-ink); margin-bottom: .2rem;' }, t),
+      h('p', { style: 'font-size: .88rem;' }, d),
+    ));
+  }
+  card.appendChild(grid);
+  card.appendChild(h('div', { class: 'quote' },
+    'Anything you\'d be stressed to lose should go here. Anything you\'ll want during a flight or long layover should be easy to reach.',
+    h('cite', {}, '— Lisa, Ready Jet Roam')
+  ));
+  return card;
+}
+
+function renderPrepExtras(trip) {
+  const card = h('div', { class: 'card' });
+  card.appendChild(h('h4', {}, 'The three things Lisa swears by'));
+  card.appendChild(h('div', { class: 'row cols-2' },
+    h('div', {},
+      h('h4', { style: 'color: var(--accent-ink);' }, '✅ Travel insurance'),
+      h('p', { style: 'font-size:.9rem;' }, 'Flights get delayed, bags go missing, people get sick. Insurance protects your wallet and gives peace of mind.'),
+    ),
+    h('div', {},
+      h('h4', { style: 'color: var(--accent-ink);' }, '✅ eSIM for data'),
+      h('p', { style: 'font-size:.9rem;' }, 'You need data the moment you land. Activate before arrival — no scavenger hunts for a local SIM.'),
+    ),
+    h('div', {},
+      h('h4', { style: 'color: var(--accent-ink);' }, '✅ No-foreign-fee card'),
+      h('p', { style: 'font-size:.9rem;' }, 'Avoid 3% on every purchase. Bonus if it earns travel points and gets you into airport lounges.'),
+    ),
+    h('div', {},
+      h('h4', { style: 'color: var(--accent-ink);' }, '✅ Offline backups'),
+      h('p', { style: 'font-size:.9rem;' }, 'Save maps, addresses, and translation apps offline. Photos of passport + cards live in your cloud.'),
+    ),
+  ));
+  return card;
+}
+
+function renderCategoryTip(cat) {
+  const TIPS = {
+    [CAT.BAG]: { title: 'Pro tip', text: "If your suitcase is too big, you'll fill it. Start with the smaller bag — it forces better choices.", kind: '' },
+    [CAT.CLOTHING]: { title: 'Pro tip', text: "Make sure every item is something you've worn before and actually like. Travel is not the time to test out new clothes that 'might work.'", kind: '' },
+    [CAT.SHOES]: { title: 'Pro tip', text: "Never bring brand-new shoes. Break them in before you go — blisters can ruin a trip faster than a missed connection.", kind: 'warn' },
+    [CAT.TOILETRIES]: { title: 'Pro tip', text: "Skip the prepackaged minis from the store. Decant your favorite products into small refillable bottles — you almost always need less than you think.", kind: '' },
+    [CAT.CARE]: { title: 'Pro tip', text: "Be honest about your routines. If you don't use a hair tool every week at home, you probably won't use it on the road either.", kind: '' },
+    [CAT.TECH]: { title: 'Pro tip', text: "A compact universal charger with multiple ports can power everything. You don't need three sets of chargers.", kind: '' },
+    [CAT.PERSONAL]: { title: 'Pro tip', text: "Pack one change of clothes in your personal item. If your main bag goes missing, you'll be very glad you did.", kind: '' },
+    [CAT.PREP]: { title: 'Pro tip', text: "Take photos of your passport, cards and insurance — save them somewhere you can reach without your phone too.", kind: '' },
+  };
+  const tip = TIPS[cat];
+  if (!tip) return h('div');
+  return h('div', { class: 'tip' + (tip.kind ? ' ' + tip.kind : '') },
+    h('div', { class: 'tip-mark' }, '✦'),
+    h('div', {},
+      h('h4', {}, tip.title),
+      h('p', {}, tip.text),
+    ),
+  );
+}
+
+/* ---------- Calculations ---------- */
+function totalLiquids(trip) {
+  let ml = 0, count = 0, solid = 0;
+  const overLimit = [];
+  for (const i of trip.items) {
+    if (i.liquid) {
+      count++;
+      ml += (i.ml || 0) * (i.qty || 1);
+      if (i.ml > 100) overLimit.push(i);
+    }
+    if (i.solid) solid++;
+  }
+  return { ml, count, solid, overLimit };
+}
+function totalItemCount(trip) {
+  return trip.items.reduce((s, i) => s + (i.qty || 1), 0);
+}
+
+/* ---------- Wizard (new / edit trip) ---------- */
+function openWizard(existing) {
+  const state = existing ? {
+    id: existing.id,
+    name: existing.name,
+    destination: existing.destination,
+    startDate: existing.startDate,
+    endDate: existing.endDate,
+    days: existing.days,
+    climate: existing.climate,
+    types: [...existing.types],
+    accommodation: existing.accommodation,
+    laundry: existing.laundry,
+    activities: [...existing.activities],
+  } : {
+    id: null,
+    name: '', destination: '',
+    startDate: '', endDate: '',
+    days: 5, climate: 'mild',
+    types: [], accommodation: 'hotel',
+    laundry: false, activities: [],
+  };
+
+  let step = 1;
+  const TOTAL_STEPS = 4;
+
+  const host = $('#modalHost');
+  host.innerHTML = '';
+  const backdrop = h('div', { class: 'modal-backdrop', onClick: (e) => { if (e.target === backdrop) close(); } });
+  const modal = h('div', { class: 'modal' });
+  backdrop.appendChild(modal);
+  host.appendChild(backdrop);
+
+  function close() { host.innerHTML = ''; }
+
+  function renderStep() {
+    modal.innerHTML = '';
+    modal.appendChild(h('div', { class: 'modal-head' },
+      h('h2', {}, existing ? 'Edit your trip' : `Let's plan your trip`),
+      h('button', { class: 'btn btn-ghost', onClick: close }, '×'),
+    ));
+    const body = h('div', { class: 'modal-body' });
+    body.appendChild(stepStepper());
+
+    if (step === 1) body.appendChild(stepBasics());
+    if (step === 2) body.appendChild(stepClimate());
+    if (step === 3) body.appendChild(stepTypes());
+    if (step === 4) body.appendChild(stepDetails());
+
+    modal.appendChild(body);
+
+    const foot = h('div', { class: 'modal-foot' });
+    foot.appendChild(h('button', { class: 'btn btn-ghost', onClick: () => { if (step === 1) close(); else { step--; renderStep(); } } }, step === 1 ? 'Cancel' : '← Back'));
+    foot.appendChild(h('div', {},
+      step < TOTAL_STEPS
+        ? h('button', { class: 'btn btn-primary', onClick: () => { step++; renderStep(); } }, 'Next →')
+        : h('button', { class: 'btn btn-primary', onClick: finish }, existing ? '💾 Save changes' : '✨ Build my list')
+    ));
+    modal.appendChild(foot);
+  }
+
+  function stepStepper() {
+    const s = h('div', { class: 'stepper', style: 'margin-bottom: 1.25rem;' });
+    for (let i = 1; i <= TOTAL_STEPS; i++) s.appendChild(h('i', { class: i <= step ? 'active' : '' }));
+    return s;
+  }
+
+  function stepBasics() {
+    const root = h('div', {});
+    root.appendChild(h('h3', { style: 'margin-bottom: .25rem;' }, 'Where are you going?'));
+    root.appendChild(h('p', { class: 'muted' }, 'A few basics first. You can change everything later.'));
+
+    const destField = h('div', { class: 'field' });
+    destField.appendChild(h('label', {}, 'Destination'));
+    const dest = h('input', { type: 'text', placeholder: 'e.g. Lisbon, Portugal', value: state.destination });
+    dest.addEventListener('input', e => state.destination = e.target.value);
+    destField.appendChild(dest);
+    root.appendChild(destField);
+
+    const row = h('div', { class: 'row cols-2' });
+    const startField = h('div', { class: 'field' });
+    startField.appendChild(h('label', {}, 'Start date'));
+    const start = h('input', { type: 'date', value: state.startDate });
+    start.addEventListener('change', e => {
+      state.startDate = e.target.value;
+      if (state.endDate && state.startDate > state.endDate) state.endDate = state.startDate;
+      recalcDays();
+    });
+    startField.appendChild(start);
+    row.appendChild(startField);
+
+    const endField = h('div', { class: 'field' });
+    endField.appendChild(h('label', {}, 'End date'));
+    const end = h('input', { type: 'date', value: state.endDate });
+    end.addEventListener('change', e => { state.endDate = e.target.value; recalcDays(); });
+    endField.appendChild(end);
+    row.appendChild(endField);
+    root.appendChild(row);
+
+    const daysField = h('div', { class: 'field' });
+    daysField.appendChild(h('label', {}, 'Or just total days'));
+    const days = h('input', { type: 'number', min: 1, max: 365, value: state.days });
+    days.addEventListener('input', e => { state.days = parseInt(e.target.value, 10) || 1; });
+    daysField.appendChild(days);
+    daysField.appendChild(h('div', { class: 'hint' }, 'Used if you skip the dates above.'));
+    root.appendChild(daysField);
+
+    function recalcDays() {
+      if (state.startDate && state.endDate) {
+        state.days = Math.max(1, daysBetween(state.startDate, state.endDate) + 1);
+        days.value = state.days;
+      }
+    }
+    return root;
+  }
+
+  function stepClimate() {
+    const root = h('div', {});
+    root.appendChild(h('h3', { style: 'margin-bottom: .25rem;' }, "What's the weather like?"));
+    root.appendChild(h('p', { class: 'muted' }, 'Picks the right layers and fabrics.'));
+    const cs = h('div', { class: 'chip-select' });
+    for (const c of CLIMATES) {
+      const label = h('label', { class: state.climate === c.id ? 'checked' : '' });
+      const input = h('input', { type: 'radio', name: 'climate', value: c.id, checked: state.climate === c.id });
+      input.addEventListener('change', () => {
+        state.climate = c.id;
+        $$('.chip-select label', cs).forEach(l => l.classList.remove('checked'));
+        label.classList.add('checked');
+      });
+      label.appendChild(input);
+      label.appendChild(h('span', {}, c.label));
+      cs.appendChild(label);
+    }
+    root.appendChild(cs);
+
+    root.appendChild(h('div', { class: 'tip', style: 'margin-top: 1.5rem;' },
+      h('div', { class: 'tip-mark' }, '✦'),
+      h('div', {},
+        h('h4', {}, 'Mixed climates?'),
+        h('p', {}, "Pick the trickier one — usually 'cold' if you'll see both. Layers handle the rest."),
+      )
+    ));
+    return root;
+  }
+
+  function stepTypes() {
+    const root = h('div', {});
+    root.appendChild(h('h3', { style: 'margin-bottom: .25rem;' }, "What kind of trip is it?"));
+    root.appendChild(h('p', { class: 'muted' }, 'Pick all that apply.'));
+    const cs = h('div', { class: 'chip-select' });
+    for (const t of TRIP_TYPES) {
+      const checked = state.types.includes(t.id);
+      const label = h('label', { class: checked ? 'checked' : '' });
+      const input = h('input', { type: 'checkbox', value: t.id, checked });
+      input.addEventListener('change', () => {
+        if (input.checked) { if (!state.types.includes(t.id)) state.types.push(t.id); label.classList.add('checked'); }
+        else { state.types = state.types.filter(x => x !== t.id); label.classList.remove('checked'); }
+      });
+      label.appendChild(input);
+      label.appendChild(h('span', {}, t.label));
+      cs.appendChild(label);
+    }
+    root.appendChild(cs);
+    return root;
+  }
+
+  function stepDetails() {
+    const root = h('div', {});
+    root.appendChild(h('h3', { style: 'margin-bottom: .25rem;' }, 'A few more details'));
+    root.appendChild(h('p', { class: 'muted' }, 'These fine-tune the list.'));
+
+    // Accommodation
+    const acc = h('div', { class: 'field' });
+    acc.appendChild(h('label', {}, 'Where are you staying?'));
+    const accCs = h('div', { class: 'chip-select' });
+    for (const a of ACCOMMODATIONS) {
+      const checked = state.accommodation === a.id;
+      const label = h('label', { class: checked ? 'checked' : '' });
+      const input = h('input', { type: 'radio', name: 'accom', value: a.id, checked });
+      input.addEventListener('change', () => {
+        state.accommodation = a.id;
+        $$('.chip-select label', accCs).forEach(l => l.classList.remove('checked'));
+        label.classList.add('checked');
+      });
+      label.appendChild(input);
+      label.appendChild(h('span', {}, a.label));
+      accCs.appendChild(label);
+    }
+    acc.appendChild(accCs);
+    root.appendChild(acc);
+
+    // Laundry
+    const lf = h('div', { class: 'field' });
+    lf.appendChild(h('label', {}, h('input', { type: 'checkbox', checked: state.laundry, onChange: e => state.laundry = e.target.checked }), ' Laundry available on the trip'));
+    lf.appendChild(h('div', { class: 'hint' }, 'Cuts the underwear and t-shirt count down significantly.'));
+    root.appendChild(lf);
+
+    // Activities
+    const af = h('div', { class: 'field' });
+    af.appendChild(h('label', {}, 'Activities you\'ll do'));
+    const aCs = h('div', { class: 'chip-select' });
+    for (const a of ACTIVITIES) {
+      const checked = state.activities.includes(a.id);
+      const label = h('label', { class: checked ? 'checked' : '' });
+      const input = h('input', { type: 'checkbox', value: a.id, checked });
+      input.addEventListener('change', () => {
+        if (input.checked) { if (!state.activities.includes(a.id)) state.activities.push(a.id); label.classList.add('checked'); }
+        else { state.activities = state.activities.filter(x => x !== a.id); label.classList.remove('checked'); }
+      });
+      label.appendChild(input);
+      label.appendChild(h('span', {}, a.label));
+      aCs.appendChild(label);
+    }
+    af.appendChild(aCs);
+    root.appendChild(af);
+    return root;
+  }
+
+  function finish() {
+    if (existing) {
+      // Update existing trip without nuking items they already customized
+      const trip = Store.state.trips[existing.id];
+      Object.assign(trip, {
+        destination: state.destination,
+        name: state.destination?.trim() ? `${state.destination.trim()} trip` : trip.name,
+        startDate: state.startDate,
+        endDate: state.endDate,
+        days: state.days,
+        climate: state.climate,
+        types: state.types,
+        accommodation: state.accommodation,
+        laundry: state.laundry,
+        activities: state.activities,
+      });
+      // Add newly-applicable seed items they don't already have
+      const existingNames = new Set(trip.items.map(i => i.name.toLowerCase()));
+      for (const s of SEED) {
+        if (!itemApplies(s, trip)) continue;
+        if (existingNames.has(s.name.toLowerCase())) continue;
+        let qty = s.qty || 1;
+        if (s.cat === CAT.CLOTHING) qty = adaptClothingQty(s, trip);
+        trip.items.push({
+          id: uid(), name: s.name, cat: s.cat, qty, packed: false, isNew: false,
+          liquid: !!s.liquid, solid: !!s.solid, ml: s.ml || 0, note: s.note || '', cubeId: null,
+        });
+      }
+      Store.save();
+      toast('Trip updated. New items added where needed.');
+    } else {
+      const trip = newTrip(state);
+      Store.state.trips[trip.id] = trip;
+      Store.state.activeTripId = trip.id;
+      Store.state.screen = 'trip';
+      Store.state.tab = 'overview';
+      Store.save();
+      toast(`Built your list — ${trip.items.length} items to consider.`);
+    }
+    close();
+    render();
+  }
+
+  renderStep();
+}
+
+/* ---------- Delete trip ---------- */
+function confirmDelete(trip) {
+  if (!confirm(`Delete "${trip.destination || trip.name}"? This can't be undone.`)) return;
+  delete Store.state.trips[trip.id];
+  if (Store.state.activeTripId === trip.id) Store.state.activeTripId = null;
+  Store.save();
+  toast('Trip deleted.');
+  render();
+}
+
+/* ---------- Export ---------- */
+function exportActiveTrip() {
+  const trip = Store.trip();
+  if (!trip) return;
+  const lines = [];
+  lines.push(`Packing list — ${trip.destination || trip.name}`);
+  lines.push(`${trip.startDate && trip.endDate ? fmtDate(trip.startDate) + ' – ' + fmtDate(trip.endDate) : trip.days + ' days'} • ${CLIMATES.find(c=>c.id===trip.climate)?.label || trip.climate}`);
+  lines.push('');
+  for (const cat of CATEGORY_ORDER) {
+    const items = trip.items.filter(i => i.cat === cat);
+    if (!items.length) continue;
+    lines.push(`## ${CATEGORY_META[cat].title}`);
+    for (const i of items) {
+      lines.push(`${i.packed ? '[x]' : '[ ]'} ${i.qty > 1 ? i.qty + '× ' : ''}${i.name}${i.note ? '  — ' + i.note : ''}`);
+    }
+    lines.push('');
+  }
+  const text = lines.join('\n');
+  const blob = new Blob([text], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = h('a', { href: url, download: `${(trip.destination || trip.name).replace(/[^a-z0-9]+/gi,'-').toLowerCase()}-packing-list.txt` });
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 100);
+  toast('Packing list downloaded.');
+}
+
+/* ---------- Boot ---------- */
+Store.load();
+render();
+$('#brandHome').addEventListener('click', () => { Store.state.screen = 'home'; render(); });
+</script>
+</body>
+</html>
