@@ -257,10 +257,14 @@
   .item-check:checked::after { content: '✓'; color: white; font-weight: 700; font-size: .85rem; }
   .item-name { flex: 1; font-size: .95rem; }
   .item-meta { font-size: .78rem; color: var(--muted); display: flex; gap: .3rem; align-items: center; flex-wrap: wrap; }
-  .item-qty {
-    width: 56px; padding: .25rem .4rem; text-align: center; font-size: .82rem;
+  input.item-qty {
+    width: 56px; flex-shrink: 0; padding: .25rem .4rem; text-align: center; font-size: .82rem;
     border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
   }
+  .item-name { min-width: 0; word-break: break-word; }
+  .item-check { flex-shrink: 0; }
+  .item-remove { flex-shrink: 0; }
+  .item-meta { flex-shrink: 0; }
   .item-remove {
     background: transparent; border: none; color: var(--muted); cursor: pointer;
     padding: .2rem .4rem; border-radius: 6px; font-size: 1.1rem; line-height: 1;
